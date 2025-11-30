@@ -1,0 +1,100 @@
+{
+	"name": "Logo",
+	"plugin-id": "Sprite",
+	"sid": 365247704604459,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 900,
+						"height": 900,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 2717032,
+						"collisionPoly": {
+							"points": [
+								0.486328125,
+								0.015625,
+								0.9248046875,
+								0.2470703125,
+								0.9736328125,
+								0.3974609375,
+								0.9736328125,
+								0.603515625,
+								0.9228515625,
+								0.7568359375,
+								0.4775390625,
+								0.984375
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "ForDust",
+								"x": 0.5,
+								"y": 1
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 900,
+						"height": 900,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 7607642,
+						"collisionPoly": {
+							"points": [
+								0.486328125,
+								0.015625,
+								0.9248046875,
+								0.2470703125,
+								0.9736328125,
+								0.3974609375,
+								0.9736328125,
+								0.603515625,
+								0.9228515625,
+								0.7568359375,
+								0.4775390625,
+								0.984375
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "ForDust",
+								"x": 0.5,
+								"y": 1
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 855093610550753,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			}
+		],
+		"subfolders": []
+	}
+}

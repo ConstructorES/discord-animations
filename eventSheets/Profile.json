@@ -1,0 +1,287 @@
+{
+	"name": "Profile",
+	"events": [
+		{
+			"eventType": "variable",
+			"name": "START_FLAGS_AT",
+			"type": "number",
+			"initialValue": "3.65",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 903497313468233
+		},
+		{
+			"eventType": "variable",
+			"name": "STOP_ROTATE_AT",
+			"type": "number",
+			"initialValue": "2.65",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": true,
+			"sid": 710288477894003
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 777758408001591
+				}
+			],
+			"actions": [
+				{
+					"id": "play-timeline",
+					"objectClass": "Timeline",
+					"sid": 726436501707422,
+					"parameters": {
+						"timeline": "Dummy_Show",
+						"tags": "\"\""
+					}
+				}
+			],
+			"sid": 413555482868333,
+			"children": [
+				{
+					"eventType": "variable",
+					"name": "startX",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"isStatic": false,
+					"isConstant": false,
+					"sid": 671367793825447
+				},
+				{
+					"eventType": "variable",
+					"name": "startY",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"isStatic": false,
+					"isConstant": false,
+					"sid": 462852375073743
+				},
+				{
+					"eventType": "block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 676225333181651,
+							"parameters": {
+								"variable": "startX",
+								"value": "Flags.X"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 485426848843825,
+							"parameters": {
+								"variable": "startY",
+								"value": "Flags.Y"
+							}
+						}
+					],
+					"sid": 458554260230191
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "repeat",
+							"objectClass": "System",
+							"sid": 351540294639206,
+							"parameters": {
+								"count": "Flags.AnimationFrameCount - 1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 637872587260999,
+							"parameters": {
+								"object-to-create": "Flags",
+								"layer": "1",
+								"x": "startX + Flags.Width * (loopindex + 1)",
+								"y": "startY",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "Flags",
+							"sid": 437507659413471,
+							"parameters": {
+								"frame-number": "loopindex + 1"
+							}
+						}
+					],
+					"sid": 472335634722687
+				},
+				{
+					"eventType": "block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "set-visible",
+							"objectClass": "Flags",
+							"sid": 253836159707744,
+							"parameters": {
+								"visibility": "invisible"
+							}
+						}
+					],
+					"sid": 272686847394415
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-two-values",
+					"objectClass": "System",
+					"sid": 628954065241354,
+					"parameters": {
+						"first-value": "time",
+						"comparison": 2,
+						"second-value": "STOP_ROTATE_AT"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-angle",
+					"objectClass": "Logo",
+					"sid": 534035606988632,
+					"parameters": {
+						"angle": "time*(360/(STOP_ROTATE_AT/round(STOP_ROTATE_AT)))"
+					}
+				}
+			],
+			"sid": 717118938187595
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-two-values",
+					"objectClass": "System",
+					"sid": 997284448575006,
+					"parameters": {
+						"first-value": "time",
+						"comparison": 5,
+						"second-value": "STOP_ROTATE_AT"
+					}
+				},
+				{
+					"id": "trigger-once-while-true",
+					"objectClass": "System",
+					"sid": 614308332310570
+				}
+			],
+			"actions": [
+				{
+					"id": "set-angle",
+					"objectClass": "Logo",
+					"sid": 423083385993387,
+					"parameters": {
+						"angle": "360"
+					}
+				}
+			],
+			"sid": 967961996320764
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-two-values",
+					"objectClass": "System",
+					"sid": 931341539377854,
+					"parameters": {
+						"first-value": "time",
+						"comparison": 5,
+						"second-value": "START_FLAGS_AT"
+					}
+				},
+				{
+					"id": "trigger-once-while-true",
+					"objectClass": "System",
+					"sid": 682861042658830
+				}
+			],
+			"actions": [],
+			"sid": 894797519231802,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 965578694827645,
+							"parameters": {
+								"object-to-create": "Logo",
+								"layer": "1",
+								"x": "OriginalViewportWidth/2",
+								"y": "OriginalViewportHeight/2",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "Logo",
+							"sid": 642789933625745,
+							"parameters": {
+								"frame-number": "1"
+							}
+						},
+						{
+							"id": "move-to-bottom",
+							"objectClass": "Logo",
+							"sid": 999685275486201
+						}
+					],
+					"sid": 144980886887324
+				},
+				{
+					"eventType": "block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "set-visible",
+							"objectClass": "Flags",
+							"sid": 134461257223632,
+							"parameters": {
+								"visibility": "visible"
+							}
+						},
+						{
+							"id": "move-to-position",
+							"objectClass": "Flags",
+							"sid": 484828725920693,
+							"behaviorType": "MoveTo",
+							"parameters": {
+								"x": "(OriginalViewportWidth / 2 - (Self.Count * Self.Width)) + Self.IID * Self.Width",
+								"y": "Self.Y",
+								"mode": "direct"
+							}
+						}
+					],
+					"sid": 582698484936705
+				}
+			]
+		}
+	],
+	"sid": 664227293659580
+}
